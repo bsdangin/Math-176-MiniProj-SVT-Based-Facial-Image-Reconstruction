@@ -15,7 +15,7 @@ The experiment also evaluated image reconstruction quality using Peak Signal-to-
 
 ## Requirements and Dataset
 
-**Software:** MATLAB
+**Software:** MATLAB with Image Processing Toolbox (for image display functions).
 
 **Dataset:** The project uses ten selected subjects from the AT&T (ORL) Database of Faces.
 
@@ -25,7 +25,7 @@ For each subject:
 - Images 1–9 are used for training.
 - Image 10 is reserved for testing.
 
-The dataset is organized into ten subject folders, from `s1` to `s10`.
+The dataset is organized into ten subject folders, from `s1` to `s10`, inside the `Dataset` folder.
 
 Expected folder structure:
 
@@ -33,8 +33,10 @@ Expected folder structure:
     │
     ├── Dataset/
     │   ├── s1/
+    │   │   ├── 1.pgm
+    │   │   ├── ...
+    │   │   └── 10.pgm
     │   ├── s2/
-    │   ├── s3/
     │   ├── ...
     │   └── s10/
     │
@@ -52,8 +54,9 @@ To run the experiment:
 
 1. Download or clone this repository.
 2. Make sure the `Dataset` folder and all MATLAB files are in the project directory.
-3. Open MATLAB and set the project directory as the Current Folder.
-4. Run `SVT_FACEOFF.m`.
+3. Check that the subject folders (`s1`–`s10`) are inside `Dataset`.
+4. Open MATLAB and set the project directory as the Current Folder.
+5. Run `SVT_FACEOFF.m`.
 
 The main script performs the following tasks:
 
@@ -68,7 +71,7 @@ A fixed random seed (`rng(42)`) is used in the main experiment to help make the 
 
 ## Repository Files
 
-| File | Description |
+| **File** | **Description** |
 |---|---|
 | `SVT_FACEOFF.m` | Main script that runs the experiment and evaluates facial recognition performance. |
 | `identiface.m` | Identifies the subject of a facial image using QR factorization and least squares. |
@@ -92,17 +95,17 @@ The following settings are used in the main experiment:
 
 The SVT threshold is adjusted according to the missing-pixel rate:
 
-\[
+$$
 \tau = (12 + 0.45r)\sqrt{mn}
-\]
+$$
 
 where \(r\) is the missing-pixel rate expressed as a percentage, and \(m\) and \(n\) are the image dimensions.
 
 The step size is calculated as:
 
-\[
+$$
 \delta = \min\left(0.85\frac{mn}{|\Omega|},1.95\right)
-\]
+$$
 
 where \(|\Omega|\) is the number of observed pixels.
 
@@ -112,10 +115,10 @@ The experiment uses the following measures:
 
 - **Recognition Accuracy:** Measures the percentage of test images correctly identified.
 - **Peak Signal-to-Noise Ratio (PSNR):** Evaluates reconstruction quality by measuring the difference between the original and reconstructed images over the missing pixel locations.
-- **Mean Face-Off Confidence:** Provides an additional measure of the confidence scores produced by the recognition program.
+- **Mean Face-Off Confidence:** Provides an additional measure based on the confidence scores produced by the recognition program.
 
 ## Notes
 
 - Make sure the dataset folders are placed in the expected directory before running the main script.
 - The main experiment uses a fixed random seed to support reproducibility.
-- The reconstructed images retain the original observed pixel values, while the estimated missing pixel values are restricted to the grayscale range of 0–255.
+- The reconstructed image values are restricted to the grayscale range of 0–255 before evaluation.
