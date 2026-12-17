@@ -3,9 +3,8 @@ MATLAB implementation of SVT-based facial image reconstruction and recognition
 # SVT-Based Facial Image Reconstruction and Recognition
 
 ## Project Description
-This project evaluates Singular Value Thresholding (SVT)
-for reconstructing facial images under random pixel loss
-and examines its effect on facial recognition performance.
+
+This project investigates the use of Singular Value Thresholding (SVT) to reconstruct grayscale facial images degraded by random pixel loss at different missing-pixel rates. It also evaluates how reconstruction affects facial recognition performance using a QR factorization and least-squares-based recognition system.
 
 ## Dataset
 The experiment uses ten selected subjects from the
@@ -19,10 +18,13 @@ used for testing.
 - ORL Database of Faces
 
 ## Files
-- SVT_FACEOFF.m – Main experiment script
-- identiface.m – Facial recognition function
-- missingpixels.m – Random pixel degradation
-- svt_inpaint.m – SVT reconstruction
+
+- `SVT_FACEOFF.m` – Main script that runs the experiment and evaluates reconstruction and recognition performance.
+- `identiface.m` – Performs facial recognition using QR factorization and least squares.
+- `missingpixels.m` – Applies random missing-pixel degradation to facial images.
+- `svt_inpaint.m` – Reconstructs degraded images using Singular Value Thresholding.
+- `loadface.m` – Loads facial image data.
+- `showface.m` – Displays facial images.
 
 ## How to Run
 1. Download or clone this repository.
@@ -31,6 +33,13 @@ used for testing.
 4. Run SVT_FACEOFF.m.
 
 ## Expected Outputs
-The script generates the reconstruction results,
-recognition accuracy, PSNR, confidence measurements,
-and figures used in the written report.
+
+Running `SVT_FACEOFF.m` produces:
+
+- Original, damaged, and SVT-reconstructed facial images.
+- Recognition accuracy for each image condition.
+- PSNR values for reconstructed images.
+- Mean Faceoff confidence scores.
+- Visualizations of image degradation and reconstruction.
+
+These outputs correspond to the results presented in the written report.
