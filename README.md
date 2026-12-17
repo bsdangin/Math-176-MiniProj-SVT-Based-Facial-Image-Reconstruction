@@ -7,11 +7,8 @@ MATLAB implementation of SVT-based facial image reconstruction and recognition
 This project investigates the use of Singular Value Thresholding (SVT) to reconstruct grayscale facial images degraded by random pixel loss at different missing-pixel rates. It also evaluates how reconstruction affects facial recognition performance using a QR factorization and least-squares-based recognition system.
 
 ## Dataset
-The experiment uses ten selected subjects from the
-ORL Database of Faces. Each subject folder (s1–s10)
-contains ten grayscale facial images in PGM format.
-Images 1–9 are used for training, while image 10 is
-used for testing.
+
+The project uses ten selected subjects from the ORL Database of Faces. The dataset is organized into ten folders (`s1`–`s10`), with each folder corresponding to one subject and containing ten grayscale facial images in PGM format. For each subject, images 1–9 are used for training, while image 10 is reserved for testing.
 
 ## Requirements
 - MATLAB
