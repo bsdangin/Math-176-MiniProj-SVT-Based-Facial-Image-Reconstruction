@@ -15,15 +15,15 @@ if ~isempty(scriptDir)
     cd(scriptDir);
 end
 
-% Locate s1/1.pgm automatically if it sits inside a subfolder
-if ~exist(fullfile('s1', '1.pgm'), 'file')
-    found = dir(fullfile('**', 's1', '1.pgm'));
-    if ~isempty(found)
-        cd(fileparts(found(1).folder));
-    else
-        error('Cannot find s1/1.pgm. Set MATLAB Current Folder to the folder containing s1..s40.');
-    end
+% Locate the Dataset folder
+datasetDir = fullfile(scriptDir, 'Dataset');
+
+if ~exist(fullfile(datasetDir, 's1', '1.pgm'), 'file')
+    error('Cannot find Dataset/s1/1.pgm. Check the dataset folder structure.');
 end
+
+% Move to the Dataset folder so loadface can access s1, s2, ..., s10
+cd(datasetDir);
 
 % Detect all available subject folders
 availSubjects = [];
