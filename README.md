@@ -115,10 +115,11 @@ The experiment uses the following measures:
 
 - **Recognition Accuracy:** Measures the percentage of test images correctly identified.
 - **Peak Signal-to-Noise Ratio (PSNR):** Evaluates reconstruction quality by measuring the difference between the original and reconstructed images over the missing pixel locations.
-- **Mean Face-Off Confidence:** Provides an additional measure based on the confidence scores produced by the recognition program.
+- **Mean Face-Off Confidence:** Measures the average confidence of the recognition predictions based on the normalized subject scores and relative residual.
 
 ## Notes
 
 - Make sure the dataset folders are placed in the expected directory before running the main script.
 - The main experiment uses a fixed random seed to support reproducibility.
+- Observed pixel values are preserved during the final image reconstruction.
 - The reconstructed image values are restricted to the grayscale range of 0–255 before evaluation.
