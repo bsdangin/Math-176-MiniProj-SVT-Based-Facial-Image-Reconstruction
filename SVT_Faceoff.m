@@ -27,7 +27,7 @@ cd(datasetDir);
 
 % Detect all available subject folders
 availSubjects = [];
-for s = 1:40
+for s = 1:10
     if exist(fullfile(sprintf('s%d', s), '1.pgm'), 'file')
         availSubjects(end+1) = s; %#ok<AGROW>
     end
